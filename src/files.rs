@@ -94,7 +94,23 @@ fn write_new(path: &Path, write: impl FnOnce(&mut fs::File) -> Result) -> Result
 
 /// Fails if the destination already exists, including when it names the input.
 pub fn save_new(file: &DicomFile, path: &Path) -> Result {
-    write_new(path, |output| Ok(file.write(output, &Default::default())?))
+    if !file.has_spooled_dataset() {
+        return write_new(path, |output| Ok(file.write(output, &Default::default())?));
+    }
+    // A received C-STORE instance is a bare-dataset spool (the bytes as they
+    // arrived), so 0.4 copies it verbatim instead of parsing and re-encoding.
+    // Claim the name first so `save_received`'s rename cannot replace a file.
+    drop(OpenOptions::new().write(true).create_new(true).open(path)?);
+    let result = (|| -> Result {
+        file.save_received(path, &Default::default())?;
+        // save_received renames its temporary file into place without syncing.
+        OpenOptions::new().write(true).open(path)?.sync_all()?;
+        Ok(())
+    })();
+    if result.is_err() {
+        fs::remove_file(path)?;
+    }
+    result
 }
 
 pub fn save_instance(file: &DicomFile, directory: &Path) -> Result<PathBuf> {

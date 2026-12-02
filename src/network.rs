@@ -452,8 +452,9 @@ impl ServiceProvider for FileProvider {
                 &self.ae,
                 &request.destination_ae,
                 &files,
-                // 0.3 exposes the requester (peer-asserted) and the C-MOVE
-                // message ID, so the destination can record the real originator.
+                // The `_with` callbacks expose the requester (peer-asserted)
+                // and the C-MOVE message ID, so the destination can record the
+                // real originator.
                 Some((peer.calling_ae.as_str(), request.message_id)),
                 client_options(),
             )

@@ -1,4 +1,6 @@
 use radicom::io::file::{DicomFile, ReadOptions};
+use radicom::io::writer::DicomWriter;
+use radicom::model::buffer::TempFileSpill;
 use radicom::model::item::{DicomItem, DicomSequence};
 use radicom::model::transfer_syntax::syntaxes;
 use radicom::pixel::PixelData;
@@ -6,6 +8,7 @@ use radicom::{Dataset, Tag, Vr};
 use radicom_samples::files::*;
 use radicom_samples::Result;
 use std::path::Path;
+use std::sync::Arc;
 
 #[test]
 fn synthetic_file_preserves_pixels_without_overwriting() -> Result {
@@ -19,6 +22,38 @@ fn synthetic_file_preserves_pixels_without_overwriting() -> Result {
     assert_eq!(file.dataset.get_str(Tag::PATIENT_NAME)?, "SAMPLE^SYNTHETIC");
     let pixels = PixelData::from_dataset(&mut file.dataset.clone())?.get_frame(0)?;
     assert_eq!(pixels.data()?.as_ref(), (0..=255).collect::<Vec<u8>>());
+    Ok(())
+}
+
+#[test]
+fn received_spool_is_persisted_verbatim() -> Result {
+    // Instances above the 1 MiB receive threshold arrive as a bare-dataset
+    // spool; 0.4 copies that spool instead of re-encoding the dataset.
+    let source = sample_file()?;
+    let syntax = source.dataset.transfer_syntax();
+    let mut spooled = source.dataset.clone();
+    // Present in the spool but not in the parsed dataset, so no re-encode of
+    // the dataset could ever produce these bytes.
+    spooled.insert_str(Tag::IMAGE_COMMENTS, Vr::Lt, "spool only");
+    let mut body = Vec::new();
+    DicomWriter::new(Default::default()).write_dataset(&spooled, &syntax, &mut body)?;
+    let file = DicomFile::from_dataset_with_spool(
+        source.dataset.clone(),
+        Arc::new(TempFileSpill::from_bytes(&body)?),
+    );
+    assert!(file.has_spooled_dataset());
+
+    let directory = tempfile::tempdir()?;
+    let path = directory.path().join("received.dcm");
+    save_new(&file, &path)?;
+    // Every element value is padded to even length, so the file ends with the
+    // spool byte for byte.
+    assert!(std::fs::read(&path)?.ends_with(&body));
+    assert_eq!(
+        DicomFile::open(&path)?.dataset.get_str(Tag::PATIENT_NAME)?,
+        "SAMPLE^SYNTHETIC"
+    );
+    assert!(save_new(&file, &path).is_err());
     Ok(())
 }
 

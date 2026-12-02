@@ -7,7 +7,7 @@
 
 ## 环境与构建
 
-Rust **1.89+**。依赖 crates.io 发布的 **0.3 系列** radicom、radicom-network、radicom-codecs，
+Rust **1.89+**。依赖 crates.io 发布的 **0.4 系列** radicom、radicom-network、radicom-codecs，
 无需检出两个库，也不需要 C/C++ 编解码库。未启用 `render` 功能。
 
 ```powershell
@@ -80,6 +80,8 @@ SCP 支持 `--address`、`--ae`；SCU 支持 `--address`、`--calling-ae`、`--c
 
 接收文件以校验后的 SOP Instance UID 命名，如 `received/2.25.102.dcm`。
 只有写入成功才返回成功状态；重复实例、UID 不一致和写入失败均返回失败，不覆盖旧文件。
+超过默认 1 MiB 接收阈值的实例会先溢写到临时文件，示例按 0.4 的 `save_received`
+原样复制这些字节（不解析、不重新编码），小实例仍走常规写入。
 内置实例的 UID 固定为 `2.25.102`，所以重复发送前需换一个 `--output` 目录（如 `received2`）。
 发送端和 QR 示例在启动时注册 codecs，可将压缩输入转换成对端协商的非压缩语法；
 本机流程已验证 RLE 输入的 C-STORE 与 C-GET 像素保持一致。
@@ -130,7 +132,7 @@ GET 默认协商 SC/CT/MR 的反向 C-STORE，可用重复的 `--sop-class` 指�
 UID 精确匹配（FIND 支持反斜杠分隔的 UID 列表）；Study Date 支持 `YYYYMMDD`、闭区间和单侧开区间。
 其他已声明的键仅用于返回；未支持的键会明确失败。响应中的成功、Pending、失败及子操作计数都可在终端查看。
 文本/日期过滤只适用于 FIND；GET/MOVE 只接受唯一 UID 标识，不接受人口学条件。
-0.3 通过 `on_*_with` 向 provider 暴露发起方 AE（peer-asserted）；MOVE 子操作会带上该 AE 和对应的 C-MOVE 消息 ID，
+0.4 通过 `on_*_with` 向 provider 暴露发起方 AE（peer-asserted）；MOVE 子操作会带上该 AE 和对应的 C-MOVE 消息 ID，
 需要更强身份保证的场景仍应依赖 TLS 或 User Identity，而不是该字段。
 
 ## 4. Worklist 与 MPPS
