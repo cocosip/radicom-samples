@@ -704,9 +704,9 @@ checksum = "985ede7b27e96936c369ba18787c9178af0ef38d130792fc88e936242a7071c4"
 
 [[package]]
 name = "radicom"
-version = "0.4.2"
+version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "73ac4556e3fa695ff22ec2ddb91976601da5253d3bb6133b63c31fa27a763829"
+checksum = "4a1de0482552730e84b6158297c19a9a424047ffe48020d1843b20557fd80b13"
 dependencies = [
  "bytes",
  "chrono",
@@ -722,9 +722,9 @@ dependencies = [
 
 [[package]]
 name = "radicom-codecs"
-version = "0.4.2"
+version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d9c8c741d7f2f4238f9bcb537e827dd51ee3986ea62077bc0a3c382bbf15a346"
+checksum = "295ebb5c909ba1fde3a4da346a457ceff7666d2eef1b068277ea7ad09d02b1ad"
 dependencies = [
  "radicom",
  "radicom-codecs-jpeg",
@@ -735,51 +735,51 @@ dependencies = [
 
 [[package]]
 name = "radicom-codecs-jpeg"
-version = "0.4.2"
+version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9cd15f5f012ddd1b285b98dce3bf796b53803b63f6cfe80fa539825c6b82d59c"
+checksum = "87688df7539eeef09ee6d9c6791ba3f59429a93fdf78998ee67d5e5085dad33c"
 dependencies = [
  "radicom",
 ]
 
 [[package]]
 name = "radicom-codecs-jpeg-ls"
-version = "0.4.2"
+version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "15d2f87677e8e663aa17d1d3ef8cfe4223489f3a39f3e99de30e4b84563f3704"
+checksum = "9f1d54830400ca30f83612eaefc6914091c414b3c0c6a50cc1dc6a2a4eb785bb"
 dependencies = [
  "radicom",
 ]
 
 [[package]]
 name = "radicom-codecs-jpeg2000"
-version = "0.4.2"
+version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "49cd171c031bc48041108b80f0670269304ed6f29c20ce24914dca5a96d14c9e"
+checksum = "1ed36d60100d4b8d5a88c4715acd49e81f6515e57be7d9772b535a0f8dc1c035"
 dependencies = [
  "radicom",
 ]
 
 [[package]]
 name = "radicom-codecs-rle"
-version = "0.4.2"
+version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9a03ab40fabf063353933e384401b84c2f860ece2c02355c3ce318e4e24b7ff5"
+checksum = "ed1370885bebffbe12c39328136fce702fa82c8d14f92c40b041aafef5bced52"
 dependencies = [
  "radicom",
 ]
 
 [[package]]
 name = "radicom-dict"
-version = "0.4.2"
+version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "eef96e47e24044c29ef94b9e5d4bde7f76c23ee0a135a8cc6db27e7d8509e6d8"
+checksum = "86a78e24d7d990d15350c17c5acf714d1a0f5d4b776b19c0d720a747975e6c48"
 
 [[package]]
 name = "radicom-network"
-version = "0.4.2"
+version = "0.4.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0f6d5fbfb726a3e7aa94533d90139059de9be9dc5a5e32aeeafd91bedb1316d6"
+checksum = "416b9327e2d89416f0ff0a48206d2947ab8ef7b047428a4322b35da188b8c7c9"
 dependencies = [
  "async-trait",
  "bytes",
