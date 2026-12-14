@@ -28,7 +28,7 @@ fn synthetic_file_preserves_pixels_without_overwriting() -> Result {
 #[test]
 fn received_spool_is_persisted_verbatim() -> Result {
     // Instances above the 1 MiB receive threshold arrive as a bare-dataset
-    // spool; 0.4 copies that spool instead of re-encoding the dataset.
+    // spool; 0.5 copies that spool instead of re-encoding the dataset.
     let source = sample_file()?;
     let syntax = source.dataset.transfer_syntax();
     let mut spooled = source.dataset.clone();

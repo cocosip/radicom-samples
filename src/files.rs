@@ -98,7 +98,7 @@ pub fn save_new(file: &DicomFile, path: &Path) -> Result {
         return write_new(path, |output| Ok(file.write(output, &Default::default())?));
     }
     // A received C-STORE instance is a bare-dataset spool (the bytes as they
-    // arrived), so 0.4 copies it verbatim instead of parsing and re-encoding.
+    // arrived), so 0.5 copies it verbatim instead of parsing and re-encoding.
     // Claim the name first so `save_received`'s rename cannot replace a file.
     drop(OpenOptions::new().write(true).create_new(true).open(path)?);
     let result = (|| -> Result {
